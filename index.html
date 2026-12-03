@@ -266,5 +266,242 @@
   </footer>
 
   <script src="script.js"></script>
+    <!-- DIGNITY WEAVE CHAT ASSISTANT -->
+<style>
+  #dw-chat-button {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 20px;
+    background: #b58a45;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #0003;
+  }
+
+  #dw-chat-box {
+    display: none;
+    position: fixed;
+    right: 22px;
+    bottom: 85px;
+    width: 330px;
+    max-width: calc(100vw - 44px);
+    height: 440px;
+    max-height: 70vh;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #0003;
+    z-index: 9999;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .dw-chat-header {
+    background: #173d32;
+    color: white;
+    padding: 17px;
+  }
+
+  .dw-chat-header strong {
+    display: block;
+    font-size: 16px;
+  }
+
+  .dw-chat-header small {
+    color: #d8e6df;
+  }
+
+  #dw-chat-messages {
+    height: 290px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #f7f8f6;
+  }
+
+  .dw-message {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    max-width: 85%;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .dw-bot {
+    background: #e6eee9;
+    color: #173d32;
+  }
+
+  .dw-user {
+    background: #173d32;
+    color: white;
+    margin-left: auto;
+  }
+
+  .dw-chat-input {
+    display: flex;
+    padding: 10px;
+    gap: 6px;
+    border-top: 1px solid #eee;
+  }
+
+  #dw-chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  #dw-chat-send {
+    background: #b58a45;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 13px;
+    cursor: pointer;
+  }
+
+  .dw-chat-links {
+    text-align: center;
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .dw-chat-links a {
+    color: #173d32;
+    margin: 0 7px;
+  }
+</style>
+
+<button id="dw-chat-button" type="button"
+        aria-label="Open chat assistant">
+  💬 Chat with us
+</button>
+
+<div id="dw-chat-box" role="dialog"
+     aria-label="Dignity Weave Chat Assistant">
+
+  <div class="dw-chat-header">
+    <strong>🤖 Dignity Weave Assistant</strong>
+    <small>Automated information assistant</small>
+  </div>
+
+  <div id="dw-chat-messages" aria-live="polite">
+    <div class="dw-message dw-bot">
+      Welcome to DIGNITY WEAVE INITIATIVE!
+
+      How can I help you today?
+
+      You can ask about our mission, programmes, volunteering or partnerships.
+    </div>
+  </div>
+
+  <div class="dw-chat-input">
+    <input id="dw-chat-input" type="text"
+           placeholder="Type your question..."
+           aria-label="Type your question">
+
+    <button id="dw-chat-send" type="button">Send</button>
+  </div>
+
+  <div class="dw-chat-links">
+    <a href="https://wa.me/2349134488932"
+       target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+    <a href="mailto:dignityweaveinitiative@gmail.com">Email</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  const button = document.getElementById("dw-chat-button");
+  const box = document.getElementById("dw-chat-box");
+  const input = document.getElementById("dw-chat-input");
+  const messages = document.getElementById("dw-chat-messages");
+  const send = document.getElementById("dw-chat-send");
+
+  button.addEventListener("click", function () {
+    box.style.display = box.style.display === "block" ? "none" : "block";
+  });
+
+  function addMessage(text, sender) {
+    const message = document.createElement("div");
+    message.className = "dw-message " + sender;
+    message.textContent = text;
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function getReply(question) {
+    const q = question.toLowerCase();
+
+    if (q.includes("hello") || q.includes("hi") || q.includes("good morning")) {
+      return "Hello! Welcome to DIGNITY WEAVE INITIATIVE. How may we assist you?";
+    }
+
+    if (q.includes("what") && (q.includes("initiative") || q.includes("dignity"))) {
+      return "DIGNITY WEAVE INITIATIVE is a proposed humanitarian and community development initiative working towards a world where everyone can live with dignity.";
+    }
+
+    if (q.includes("mission") || q.includes("vision")) {
+      return "Our mission is to support vulnerable people and underserved communities through humanitarian assistance, education, healthcare and empowerment.";
+    }
+
+    if (q.includes("programme") || q.includes("program") || q.includes("service")) {
+      return "Our seven focus areas are:\n1. Food and basic needs\n2. Orphans and vulnerable children\n3. Education and scholarships\n4. Women and girls empowerment\n5. Healthcare support\n6. Youth empowerment\n7. Emergency relief.";
+    }
+
+    if (q.includes("volunteer") || q.includes("join")) {
+      return "Thank you for your interest in volunteering! Please contact us by email at dignityweaveinitiative@gmail.com to express your interest.";
+    }
+
+    if (q.includes("partner") || q.includes("partnership")) {
+      return "We welcome enquiries about potential partnerships and collaboration. Please email dignityweaveinitiative@gmail.com.";
+    }
+
+    if (q.includes("donat") || q.includes("payment") || q.includes("account")) {
+      return "Our official donation channels are not yet established. Please do not send money to personal accounts claiming to represent this initiative. Verified channels will be published when ready.";
+    }
+
+    if (q.includes("contact") || q.includes("phone") || q.includes("whatsapp")) {
+      return "You can contact us through:\nCall: +234 812 266 7933\nWhatsApp: +234 913 448 8932\nEmail: dignityweaveinitiative@gmail.com";
+    }
+
+    if (q.includes("register") || q.includes("registration")) {
+      return "The initiative is currently in its preparatory and development stage. Formal registration is not yet completed.";
+    }
+
+    return "Thank you for your question. I do not have that information yet. Please contact our team through WhatsApp at +234 913 448 8932 or email dignityweaveinitiative@gmail.com.";
+  }
+
+  function sendMessage() {
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "dw-user");
+    input.value = "";
+
+    setTimeout(function () {
+      addMessage(getReply(question), "dw-bot");
+    }, 400);
+  }
+
+  send.addEventListener("click", sendMessage);
+
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  });
+})();
+</script>
+<!-- END DIGNITY WEAVE CHAT ASSISTANT -->      
 </body>
 </html>
